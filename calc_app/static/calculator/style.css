@@ -1,0 +1,153 @@
+* {
+  font-family: "Merienda", serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+}
+body {
+  overflow: hidden;
+  
+}
+.wholepage {
+  padding: 3px;
+  width: 500px;
+  height: 500px;
+  position: absolute;
+  left: 400px;
+  top: 60px;
+  border-radius: 20px;
+background: #033376;
+background: radial-gradient(at left top, #033376, #010C5A);
+border-style: solid;
+
+}
+.wholepage h1 {
+  color: #f987c8;
+  text-shadow: 
+    2px 2px 0px black,  
+    -2px -2px 0px black, 
+    2px -2px 0px black,  
+    -2px 2px 0px black; 
+  position: relative;
+  left: 150px;
+  font-size: 40px;
+  padding: 0px;
+}
+.num {
+  width: 300px;
+}
+.opts {
+  width: 250px;
+  position: relative;
+  bottom: 265px;
+  left: 260px;
+}
+
+.inputbox input {
+  border-top: none;
+  border-right: none;
+  border-left: none;
+  border-width: 3px;
+  border-color: pink;
+  background-color: transparent;
+  width: 450px;
+  height: 25px;
+  margin: 10px;
+  color: #f987c8;
+  font-weight: 100;
+}
+.bckspc {
+  position: relative;
+  bottom: 265px;
+  left: 260px;
+}
+.calcualte {
+  position: relative;
+  bottom: 265px;
+  left: 263px;
+}
+.result {
+  color: #ffaada;
+
+  text-shadow: 
+  2px 2px 0px black,  
+  -2px -2px 0px black, 
+  2px -2px 0px black, 
+  -2px 2px 0px black; 
+
+  position: relative;
+  bottom: 280px;
+  left: 30px;
+  font-size: 25px;
+  border-style: solid;
+  border-radius: 10px;
+  border-color: pink;
+  width: 400px;
+  padding: 5px;
+}
+.eresult {
+  color: #ffaada;
+  text-shadow: 
+  2px 2px 0px black,  
+  -2px -2px 0px black, 
+  2px -2px 0px black,  
+  -2px 2px 0px black; 
+  position: relative;
+  bottom: 350px;
+  left: 140px;
+  font-size: 25px;
+}
+
+.buttons {
+  touch-action: manipulation;
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  outline: none;
+  border: 0;
+  vertical-align: middle;
+  text-decoration: none;
+  font-size: inherit;
+  font-family: inherit;
+}
+.buttons {
+  margin: 10px;
+  touch-action: manipulation;
+  font-weight: 600;
+  color: #000000;
+  text-transform: uppercase;
+  padding: 10px 20px 10px 20px;
+  background: #ffa0d6;
+  border: 2px solid #000000;
+  border-radius: 0.75em;
+  transform-style: preserve-3d;
+  transition: transform 150ms cubic-bezier(0, 0, 0.58, 1),
+    background 150ms cubic-bezier(0, 0, 0.58, 1);
+}
+.buttons::before {
+  position: absolute;
+  content: "";
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #fd77c3;
+  border: #000000;
+  border-radius: inherit;
+  transform: translate3d(0, 0.45em, -1em);
+  transition: transform 150ms cubic-bezier(0, 0, 0.58, 1),
+    box-shadow 150ms cubic-bezier(0, 0, 0.58, 1);
+}
+.buttons:hover {
+  background: #f987c8;
+  transform: translate(0, 0.25em);
+}
+.buttons:active {
+  background: #f987c8;
+  transform: translate(0em, 0.75em);
+}
+.buttons:active::before {
+  box-shadow: 0 0 0 2px #f987c8, 0 0#f987c8;
+  transform: translate3d(0, 0, -1em);
+}

@@ -1,0 +1,135 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Delius&family=Merienda:wght@300..900&family=Niconne&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{% static 'calculator/style.css' %}" />
+    <script>
+      // Function to append values to the input box
+      function appendToInput(value) {
+        const inputBox = document.querySelector('input[name="inputBox"]');
+        inputBox.value = (inputBox.value || "") + value;
+      }
+
+      // Function to handle backspace
+      function backspace() {
+        const inputBox = document.querySelector('input[name="inputBox"]');
+        inputBox.value = inputBox.value.slice(0, -1); // Remove the last character
+      }
+      function clearBoxes() {
+        // Clear the input box
+        const inputBox = document.querySelector('input[name="inputBox"]');
+        inputBox.value = "";
+
+        // Clear the result box if it exists
+        const result = document.querySelector(".eresult");
+        if (result) {
+          result.innerHTML = ""; // Clear the content inside result box
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <form method="POST" action="{% url 'calculate' %}">
+      {% csrf_token %}
+
+      <div class="wholepage">
+        <h1>Calculator</h1>
+        <div class="container">
+          <div class="inputbox">
+            <input
+              type="text"
+              name="inputBox"
+              placeholder="Enter expression here"
+              readonly
+            />
+          </div>
+          <div class="num">
+            <button class="buttons" type="button" onclick="appendToInput('1')">
+              1
+            </button>
+            <button class="buttons" type="button" onclick="appendToInput('2')">
+              2
+            </button>
+            <button class="buttons" type="button" onclick="appendToInput('3')">
+              3
+            </button>
+            <button class="buttons" type="button" onclick="appendToInput('4')">
+              4
+            </button>
+            <button class="buttons" type="button" onclick="appendToInput('5')">
+              5
+            </button>
+            <button class="buttons" type="button" onclick="appendToInput('6')">
+              6
+            </button>
+            <button class="buttons" type="button" onclick="appendToInput('7')">
+              7
+            </button>
+            <button class="buttons" type="button" onclick="appendToInput('8')">
+              8
+            </button>
+            <button class="buttons" type="button" onclick="appendToInput('9')">
+              9
+            </button>
+            <button class="buttons" type="button" onclick="appendToInput('(')">
+              (
+            </button>
+            <button class="buttons" type="button" onclick="appendToInput('0')">
+              0
+            </button>
+            <button class="buttons" type="button" onclick="appendToInput(')')">
+              )
+            </button>
+          </div>
+          <div class="opts">
+            <button class="buttons" type="button" onclick="appendToInput('+')">
+              +
+            </button>
+            <button class="buttons" type="button" onclick="appendToInput('-')">
+              -
+            </button>
+            <button class="buttons" type="button" onclick="appendToInput('.')">
+              .
+            </button>
+
+            <button class="buttons" type="button" onclick="appendToInput('*')">
+              X
+            </button>
+            <button class="buttons" type="button" onclick="appendToInput('/')">
+              /
+            </button>
+            <button class="buttons" type="button" onclick="clearBoxes()">
+              C
+            </button>
+
+            <br />
+          </div>
+          <div class="bckspc">
+            <button class="buttons" type="button" onclick="backspace()">
+              ← Backspace
+            </button>
+          </div>
+
+          <div class="calcualte">
+            <button class="buttons" type="submit">Calculate</button>
+          </div>
+          {% if result is not None %}
+          <p class="result">Result:</p>
+          <p class="eresult"> {{ result }}</p>
+          {% endif %}
+        </div>
+      </div>
+    </form>
+
+    <!-- Display Result -->
+  </body>
+</html>
